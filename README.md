@@ -4,19 +4,15 @@ A trading journal that installs from a link. Each person makes an account with t
 
 Think of it as a shop. `app/` is the building, **Supabase** is the locked store room where every customer has their own locker, and **Vercel** is the street address people visit.
 
+**Live at https://flow-journal-gamma.vercel.app**
+
 ## What is already done
 
-The store room is ready: a free Supabase project called **flow-journal**. The tables, the locks on them, the private screenshot folder and both server functions are in place, and `app/js/config.js` already points to them.
+- **The store room:** a free Supabase project called **flow-journal**. The tables, the locks on them, the private screenshot folder and both server functions are in place, and `app/js/config.js` already points to them.
+- **The address:** Vercel puts every change on `main` online by itself. To set it up again somewhere else, open https://vercel.com/new, press **Import** next to `flow-journal`, then **Deploy**. The settings are in `vercel.json`. If the repository is not in the list, press **Adjust GitHub App Permissions**.
+- **Password emails:** switched on, sent from a Gmail address.
 
-## What is left
-
-### 1. Give it an address
-
-1. Open https://vercel.com/new, press **Import** next to `flow-journal`, then **Deploy**. Change nothing: the settings are already in `vercel.json`.
-2. If `flow-journal` is not in the list, press **Adjust GitHub App Permissions** there and allow this repository.
-3. Open the link on your phone, make an account and press **Get the app**.
-
-### 2. Switch on password emails
+## If the password emails ever stop
 
 People who forget their password get a code by email and type it in the app. The email goes out from a Gmail address you choose.
 
@@ -29,7 +25,7 @@ People who forget their password get a code by email and type it in the app. The
 
 Google cancels app passwords when you change the main password of that account. If the emails stop, make a new one.
 
-### 3. Switch on Claude's read
+## Optional: Claude's read inside the app
 
 Without this, **Read my journal** still works: the app writes the read from the numbers on the phone. With it, Claude also goes through the notes.
 
