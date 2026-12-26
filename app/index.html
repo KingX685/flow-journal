@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://ellbqigougjilupabhfj.supabase.co; base-uri 'none'; form-action 'none'">
+<title>FLOW Journal</title>
+<meta name="description" content="A trading journal that shows what breaking your own rules costs you. Set your rules, confluences and daily limit, log each trade in a few taps, and see your patterns.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff1f7">
+<meta property="og:title" content="FLOW Journal"><meta property="og:description" content="See what breaking your rules costs you."><meta property="og:type" content="website"><meta property="og:image" content="og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FLOW Journal"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="js/theme.js"></script>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/store.js"><link rel="modulepreload" href="js/logic.js"><link rel="modulepreload" href="js/shots.js"><link rel="modulepreload" href="js/read.js"><link rel="modulepreload" href="js/config.js">
+</head>
+<body class="out">
+<svg hidden aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 26 26"><rect x="1" y="9" width="5" height="8" rx="1.5" fill="currentColor"/><rect x="7.5" y="2" width="5" height="15" rx="1.5" fill="currentColor"/><rect x="14" y="18.5" width="5" height="6.5" rx="1.5" fill="var(--brkf)"/><rect x="20.5" y="6" width="5" height="11" rx="1.5" fill="currentColor"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6 10v9h12v-9"/></symbol><symbol id="list" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M5 12V6M10 12V3M15 12V8M20 12v7M3 12h18"/></symbol><symbol id="plan" viewBox="0 0 24 24"><path d="M8 4h8v3H8zM8 5.5H5.5V20h13V5.5H16M9 13l2.2 2.2L15.5 11"/></symbol><symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol><symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="pic" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.01"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<header id="top"><a class="brand" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span id="bn">FLOW Journal</span></a><button id="sync" data-a="sync" aria-live="polite"></button></header>
+<main id="main"><div class="gate"><p class="soft">Opening your journal…</p><noscript>This app needs JavaScript switched on.</noscript></div></main>
+<button class="btn go" id="fab" data-a="log">Log a trade</button>
+<nav id="nav" aria-label="Main"></nav>
+<dialog id="sheet"></dialog>
+<dialog id="view" aria-label="Screenshot"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

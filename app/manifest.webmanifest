@@ -1,0 +1,17 @@
+{
+  "id": "./", "name": "FLOW Journal", "short_name": "FLOW Journal",
+  "description": "A trading journal that shows what breaking your own rules costs you.",
+  "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
+  "background_color": "#dff1f7", "theme_color": "#dff1f7", "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Log a trade", "url": "./#log" }, { "name": "Check a setup", "url": "./#check" }, { "name": "Read my journal", "url": "./#read" }],
+  "share_target": { "action": "./share", "method": "POST", "enctype": "multipart/form-data", "params": { "files": [{ "name": "pics", "accept": ["image/*"] }] } },
+  "screenshots": [
+    { "src": "icons/shot-home.png", "sizes": "824x1720", "type": "image/png", "form_factor": "narrow", "label": "Home counts down your trades" },
+    { "src": "icons/shot-insights.png", "sizes": "824x1720", "type": "image/png", "form_factor": "narrow", "label": "What breaking your rules costs" }
+  ]
+}
