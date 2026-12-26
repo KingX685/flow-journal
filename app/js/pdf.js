@@ -7,6 +7,7 @@ const { R, val, sum, won, closed, nice, plural } = L;
 const W = 595.28, H = 841.89, M = 44, IN = W - 2 * M, END = H - 58;
 const INK = '.024 .133 .18', SOFT = '.231 .357 .412', LINE = '.72 .84 .885', ICE = '.875 .945 .969', PAPER = '1 1 1';
 const HUE = { pink: '.788 .051 .369', orange: '.659 .235 0', red: '.733 .078 .078', violet: '.373 .169 .816', amber: '.478 .31 0' };
+const MARK = '0 32.57 m .01 33.93 .74 35.18 1.92 35.85 c 3.1 36.52 4.55 36.5 5.72 35.8 c 9.66 33.44 l 11.72 32.2 14.3 32.2 16.36 33.44 c 26.38 39.46 l 28.15 40.4 30.36 39.79 31.39 38.07 c 32.43 36.35 31.94 34.12 30.27 32.99 c 20.25 26.96 l 16.4 24.65 11.68 24.32 7.55 26.06 c 7.55 21.27 l 9.66 20.01 l 11.72 18.77 14.3 18.77 16.36 20.01 c 18.93 21.56 l 20.71 22.58 22.98 21.98 24.04 20.22 c 25.1 18.46 24.56 16.18 22.82 15.08 c 20.25 13.53 l 16.4 11.22 11.68 10.89 7.55 12.63 c 7.55 .46 l 7.55 .04 7.41 -.01 7.13 .3 c 3.78 4.03 l .42 .3 l .14 -.01 0 .04 0 .46 c 0 32.57 l h'; // the logo, 32.1 wide and 40 tall
 const n2 = x => String(Math.round(x * 100) / 100), enc = new TextEncoder();
 const hex4 = n => n.toString(16).padStart(4, '0'), uni = s => '<FEFF' + [...Array(s.length)].map((_, i) => hex4(s.charCodeAt(i))).join('') + '>';
 async function squeeze(b) { // smaller streams where the browser can do it
@@ -69,7 +70,7 @@ export async function makePDF({ trades, plan, who, put, shot, say }) {
 
   /* ---------- front page ---------- */
   const T = trades, done = T.filter(closed), kept = done.filter(t => !t.b.length), broke = done.filter(t => t.b.length), a = T[0].d, z = T[T.length - 1].d, title = who ? `${who}${/s$/i.test(who) ? '’' : '’s'} trading journal` : 'Trading journal', span = a === z ? `${long(a)} ${year(a)}` : `${long(a)}${year(a) === year(z) ? '' : ' ' + year(a)} to ${long(z)} ${year(z)}`;
-  page(); const tl = wrap(B, 27, title, IN), top = 66 + tl.length * 31 + (put.sum && done.length ? 84 : 0); box(0, 0, W, top, ICE); y = 40;
+  page(); const tl = wrap(B, 27, title, IN - 48), top = 66 + tl.length * 31 + (put.sum && done.length ? 84 : 0); box(0, 0, W, top, ICE); pg.o.push(`q 1 0 0 1 ${n2(W - M - 32.1)} ${n2(H - 82)} cm ${INK} rg ${MARK} f Q`); y = 40;
   for (const l of tl) { y += 31; await text(B, 27, INK, M - 1, y, l); } y += 19; await text(A, 11.5, SOFT, M, y, `${span}, ${plural(T.length, 'trade')}`);
   if (put.sum && done.length) {
     const w = done.filter(won).length, cells = [['Total', R(sum(done)), ''], ['Won', Math.round(L.winRate(done) * 100) + '%', `${w} of ${done.length}`], ['Kept every rule', `${kept.length} of ${done.length}`, ''], ['Broke a rule', broke.length ? R(sum(broke)) : 'Never', broke.length ? plural(broke.length, 'trade') : '']], cw = IN / 4; y += 44;

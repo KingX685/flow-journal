@@ -64,6 +64,7 @@ Never put the Gmail letters or the Claude key in this folder, on GitHub or in a 
 
 - **Name:** `app/js/config.js`, `app/manifest.webmanifest`, the title and app name lines in `app/index.html`, and `NAME` in `supabase/functions/account/index.ts`. `app/og.png` is the picture shown when the link is shared.
 - **Colours:** the first lines of `app/app.css`.
+- **Logo:** the originals are in `logo/`. In the app it sits in `app/index.html` (the symbol called `logo`), `app/icons/` and `MARK` in `app/js/pdf.js`. `icon-dark.svg` is a dark version of the app icon.
 - **Anything in `app/`** goes live when you push to GitHub. Installed apps update themselves the next time they are opened.
 - **Anything in `supabase/functions/`** has to be deployed to Supabase again. If you changed `logic.js` or `read.js`, run `node build.mjs` first.
 - If you use a host that does not run `node build.mjs`, run it yourself before uploading. It tells installed apps there is a new version.
@@ -87,6 +88,7 @@ Never put the Gmail letters or the Claude key in this folder, on GitHub or in a 
 | `app/js/pdf.js` | Turns the journal into a PDF |
 | `app/js/store.js` | Accounts, saving and working offline |
 | `app/js/app.js` | The pages and buttons |
+| `logo/` | The logo and app icon, as files that stay sharp at any size |
 | `supabase/schema.sql` | The database and the locks on it |
 | `supabase/functions/account` | Makes accounts and emails the codes |
 | `supabase/functions/read` | Asks Claude for the read |

@@ -1,5 +1,5 @@
 // Made by build.mjs. Keeps the app on the device so it opens without internet.
-const V = 'flow-4e54a515c06f', FILES = ["./","app.css","fonts/archivo.woff2","fonts/pdf-bold.ttf","fonts/pdf-regular.ttf","icons/192.png","icons/512.png","icons/apple.png","icons/icon.svg","icons/mask.png","js/app.js","js/config.js","js/logic.js","js/pdf.js","js/read.js","js/shots.js","js/store.js","js/supabase.js","js/theme.js","manifest.webmanifest"];
+const V = 'flow-db151487600c', FILES = ["./","app.css","fonts/archivo.woff2","fonts/pdf-bold.ttf","fonts/pdf-regular.ttf","icons/192.png","icons/512.png","icons/apple.png","icons/icon.svg","icons/mask.png","js/app.js","js/config.js","js/logic.js","js/pdf.js","js/read.js","js/shots.js","js/store.js","js/supabase.js","js/theme.js","manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('flow-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
